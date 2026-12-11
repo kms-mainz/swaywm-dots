@@ -1,0 +1,44 @@
+focus_follows_mouse yes
+
+input "type:keyboard" {
+    xkb_layout us
+    xkb_numlock enabled
+}
+
+input "type:touchpad" {
+    natural_scroll enabled
+    tap enabled
+    dwt enabled
+    dwtp enabled
+    scroll_factor 1.0
+}
+
+input "type:pointer" {
+    pointer_accel 0.15
+    accel_profile flat
+    scroll_method none
+}
+
+# TrackPoint
+input "*TrackPoint*" {
+    pointer_accel 0.2
+    accel_profile flat
+    scroll_method on_button_down
+    scroll_button 273
+    scroll_button_lock enabled
+    middle_emulation enabled
+}
+
+
+# Gaps (Niri: gaps 4)
+# gaps inner 4
+# gaps outer 0
+
+# Borders (Niri: width 2, active #9dd4ff, inactive #484848, urgent #c12424)
+# default_border pixel 2
+# default_floating_border pixel 2
+
+# class                 border    backgr.   text      indicator child_border
+# client.focused          #9dd4ff   #282828   #ffffff   #ffc87f   #9dd4ff
+# client.unfocused        #484848   #222222   #888888   #505050   #484848
+# client.urgent           #c12424   #c12424   #ffffff   #c12424   #c12424

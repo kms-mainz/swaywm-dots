@@ -1,0 +1,24 @@
+#VARIABLE
+include $HOME/.config/sway/variables
+include $HOME/.config/sway/execs
+include $HOME/.config/sway/general
+### Idle configuration
+#
+# Example configuration:
+#:
+# exec swayidle -w \
+#          timeout 300 'swaylock -f -c 000000' \
+#          timeout 600 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+#          before-sleep 'swaylock -f -c 000000'
+include $HOME/.config/sway/keybinds
+bar {
+    position top
+    status_command while date +'%Y-%m-%d %X'; do sleep 1; done
+
+    colors {
+        statusline #ffffff
+        background #323232
+        inactive_workspace #32323200 #32323200 #5c5c5c
+    }
+}
+# include /etc/sway/config.d/*
