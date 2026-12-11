@@ -12,7 +12,7 @@ include $HOME/.config/sway/general
 #          before-sleep 'swaylock -f -c 000000'
 include $HOME/.config/sway/keybinds
 bar {
-    position top
+    position bottom
     status_command while date +'%Y-%m-%d %X'; do sleep 1; done
 
     colors {

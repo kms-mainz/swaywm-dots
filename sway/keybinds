@@ -1,6 +1,3 @@
-include $HOME/.config/sway/variables
-
-### Key bindings
 #
 # Basics:
 #
@@ -21,10 +18,13 @@ include $HOME/.config/sway/variables
     -B 'Yes, exit sway' 'swaymsg exit'
     bindgesture swipe:3:right workspace prev
     bindgesture swipe:3:left workspace next
-    bindgesture swipe:3:up exec $menu
+    bindgesture swipe:3:up exec sh -c 'date +%s%N > /tmp/qs-launcher-trigger'
     bindgesture swipe:3:down floating toggle
 
     bindgesture swipe:4:down exec swaylock
+
+    bindsym $mod+p exec sh -c 'date +%s%N > /tmp/qs-launcher-trigger'
+
 #
 # Moving around:
 #
@@ -77,8 +77,6 @@ include $HOME/.config/sway/variables
 #
 # Layout:
 #
-    # You can "split" the current object of your focus with
-    # $mod+b or $mod+v, for horizontal and vertical splits
     # respectively.
     bindsym $mod+b splith
     bindsym $mod+v splitv
@@ -147,3 +145,9 @@ bindsym $mod+r mode "resize"
     bindsym Print exec grim
     bindsym $mod+Shift+S exec grim -g "$(slurp)" - | swappy -f -
 #
+
+#
+#  Testing Notifications 
+#
+
+bindsym $mod+F10 "bash" "-c" "notify-send 'Low notification' 'Low asf' -u low -a 'Sway keybind'"
