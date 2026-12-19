@@ -9,6 +9,7 @@ set $up k
 set $right l
 # Your preferred terminal emulator
 set $term kitty
+set $manager thunar|dolphin|yazi
 # Your preferred application launcher
 set $menu "rofi -show combi"
 

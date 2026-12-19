@@ -4,6 +4,8 @@
     # Start a terminal
     bindsym $mod+Return exec $term
 
+    # Open file manager
+    bindsym $mod+E exec $manager
     # Kill focused window
     bindsym $mod+q kill
 
@@ -138,9 +140,12 @@ bindsym $mod+r mode "resize"
     bindsym --locked XF86AudioNext exec playerctl next
     bindsym --locked XF86AudioStop exec playerctl stop
     # Special keys to adjust brightness via brightnessctl
-    bindsym --locked XF86MonBrightnessDown exec brightnessctl set 5%-
-    bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
-
+    bindsym --locked XF86MonBrightnessUp exec sh -c 'brightnessctl set +5% && printf "%s|brightness|%s\n" "$(date +%s%N)" "$(brightnessctl -m | cut -d, -f4 | tr -d %)" > /tmp/qs-osd-trigger'
+    bindsym --locked XF86MonBrightnessDown exec sh -c 'brightnessctl set 5%- && printf "%s|brightness|%s\n" "$(date +%s%N)" "$(brightnessctl -m | cut -d, -f4 | tr -d %)" > /tmp/qs-osd-trigger'
+    bindsym --locked XF86KbdBrightnessUp exec sh -c 'brightnessctl -d "*kbd_backlight" set +1 && printf "%s|kbd|%s\n" "$(date +%s%N)" "$(brightnessctl -d "*kbd_backlight" -m | cut -d, -f4 | tr -d %)" > /tmp/qs-osd-trigger'
+    bindsym --locked XF86KbdBrightnessDown exec sh -c 'brightnessctl -d "*kbd_backlight" set 1- && printf "%s|kbd|%s\n" "$(date +%s%N)" "$(brightnessctl -d "*kbd_backlight" -m | cut -d, -f4 | tr -d %)" > /tmp/qs-osd-trigger'
+    bindsym --locked XF86RFKill exec sh -c 'sleep 0.1; all=1; for f in /sys/class/rfkill/rfkill*/soft; do [ "$(cat "$f")" = "1" ] || all=0; done; printf "%s|airplane|%s\n" "$(date +%s%N)" "$all" > /tmp/qs-osd-trigger'
+    bindsym --locked XF86TouchpadToggle exec sh -c 'swaymsg input type:touchpad events toggle enabled disabled && state=$(swaymsg -t get_inputs | grep -A 15 "Type: Touchpad" | grep -m1 "Libinput Send Events:" | grep -q "enabled" && echo 1 || echo 0) && printf "%s|touchpad|%s\n" "$(date +%s%N)" "$state" > /tmp/qs-osd-trigger'
     # Special key to take a screenshot with grim
     bindsym Print exec grim
     bindsym $mod+Shift+S exec grim -g "$(slurp)" - | swappy -f -

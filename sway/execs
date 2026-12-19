@@ -3,4 +3,5 @@ exec "wl-paste --watch cliphist store &"
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway QT_QPA_PLATFORMTHEME=qt6ct
 exec qs
-exec $HOME/.config/sway/scripts/wallpaper.sh
+exec $HOME/.config/quickshell/modules/Osd/osd-watch.sh
+exec_always $HOME/.config/sway/scripts/wallpaper.sh

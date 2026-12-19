@@ -62,8 +62,8 @@ Item {
         color: Qt.alpha(root.faceColor, 0.8)
         visible: root.backgroundVisible
         antialiasing: true
-        implicitWidth: timeCol.implicitWidth + 9
-        implicitHeight: timeCol.implicitHeight + 8 
+        implicitWidth: timeCol.implicitWidth
+        implicitHeight: timeCol.implicitHeight 
         Column {
             id: timeCol
             spacing: 1

@@ -12,6 +12,7 @@ import qs.modules.Left
 import qs.modules.Center
 import qs.modules.Notifications
 import qs.modules
+import qs.modules.Osd
 import qs.components.EvolveUI.components as Components
 
 
@@ -78,5 +79,5 @@ PanelWindow {
         }
     }
     Applauncher {}
-    // Notifications {}
+    SystemOsd {}
 }

@@ -7,7 +7,6 @@ import qs.components.EvolveUI.components as Components
 Components.EButton {
     id: root
 
-    // Safely find active wired or wifi devices
     readonly property var wiredDevice: {
         if (!Networking.devices || !Networking.devices.values) return null
         const list = Networking.devices.values
@@ -60,7 +59,6 @@ Components.EButton {
         return ""
     }
 
-    // === EButton styling ===
     size: "xs"
     radius: height / 2
     shadowEnabled: false
@@ -69,9 +67,9 @@ Components.EButton {
     iconColor: statusColor
     textColor: isConnected ? theme.textColor : theme.errorColor
     iconCharacter: {
-        if (isWired) return "\uf796"           // ethernet
-        if (isWifiConnected) return "\uf1eb"   // wifi
-        return "\uf127"                         // link-slash
+        if (isWired) return "\uf796"
+        if (isWifiConnected) return "\uf1eb"
+        return "\uf127"
     }
     text: (hoverHandler.hovered && detailText !== "")
           ? (connectionName + " • " + detailText)
@@ -82,12 +80,10 @@ Components.EButton {
 
     onClicked: popup.isOpen = !popup.isOpen
 
-    // Passive hover detector (does not interfere with EButton's MouseArea)
     HoverHandler {
         id: hoverHandler
     }
 
-    // Border overlay (since EButton's inner background Rectangle covers root's border)
     Rectangle {
         anchors.fill: parent
         radius: root.radius
@@ -108,5 +104,7 @@ Components.EButton {
         anchorItem: root
         wifiDevice: root.wifiDevice
         wiredDevice: root.wiredDevice
+        activeWifiNetwork: root.activeWifiNetwork
     }
 }
+

@@ -3,10 +3,10 @@ import QtQuick.Layouts
 import Quickshell.Io
 import Quickshell
 import Quickshell.Wayland
+
 import qs.modules
 import qs.modules.Center
 import qs.modules.Notifications
-
 import qs.components.EvolveUI.components as Components
 import "."
 ShellRoot {
